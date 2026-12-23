@@ -89,6 +89,10 @@ bool sd_init(void) {
     gpio_set_function(PIN_SD_MOSI, GPIO_FUNC_SPI);
     gpio_set_function(PIN_SD_MISO, GPIO_FUNC_SPI);
     gpio_pull_up(PIN_SD_MISO);
+#ifdef PIN_SD_DAT1
+    gpio_init(PIN_SD_DAT1); gpio_pull_up(PIN_SD_DAT1);
+    gpio_init(PIN_SD_DAT2); gpio_pull_up(PIN_SD_DAT2);
+#endif
     gpio_init(PIN_SD_CS);
     gpio_set_dir(PIN_SD_CS, GPIO_OUT);
     gpio_put(PIN_SD_CS, 1);
